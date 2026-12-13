@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrepHire — Job Portal, Hiring Guides &amp; DSA Prep</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <a href="#dashboard" class="brand" data-route="dashboard">
+          <span class="brand-logo" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+              <path d="M2 17l10 5 10-5"/>
+              <path d="M2 12l10 5 10-5"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>PrepHire</strong>
+            <small>Careers &amp; Prep</small>
+          </span>
+        </a>
+        <button class="icon-btn mobile-close-btn" id="closeSidebarBtn" aria-label="Close navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group-label">Workspace</div>
+        <button class="nav-item active" data-route="dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-route="jobs">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          <span>Job Portal</span>
+          <span class="nav-badge" id="navJobsCount">0</span>
+        </button>
+
+        <div class="nav-group-label">Preparation</div>
+        <button class="nav-item" data-route="prep">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span>Prep Hub</span>
+          <span class="nav-pill">4 Tracks</span>
+        </button>
+        <button class="nav-item" data-route="dsa">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <span>DSA Sheet</span>
+          <span class="nav-badge accent" id="navDsaProgress">0%</span>
+        </button>
+        <button class="nav-item" data-route="companies">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/></svg>
+          <span>Hiring Process</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="readiness-mini">
+          <div class="readiness-mini-head">
+            <span>Prep Readiness</span>
+            <strong id="sidebarReadinessPct">0%</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="sidebarReadinessBar" style="width: 0%"></div>
+          </div>
+          <p class="readiness-mini-sub" id="sidebarReadinessSub">Start solving to build momentum</p>
+        </div>
+        <button class="btn btn-ghost btn-sm full-width" id="resetProgressBtn" title="Reset saved local progress">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          Reset Progress
+        </button>
+      </div>
+    </aside>
+
+    <!-- Backdrop for mobile sidebar -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="openSidebarBtn" aria-label="Open navigation menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="topbar-title-wrap">
+            <h1 id="pageTitle">Dashboard</h1>
+            <p id="pageSubtitle">Your unified placement, hiring &amp; DSA command center</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="global-search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="globalSearchInput" placeholder="Jump to job, company, topic, DSA problem..." autocomplete="off" />
+            <div class="search-dropdown hidden" id="globalSearchDropdown"></div>
+          </div>
+
+          <div class="theme-switcher" role="group" aria-label="Theme selection">
+            <button type="button" class="theme-pill" data-set-theme="dark" title="Dark theme">🌙 Dark</button>
+            <button type="button" class="theme-pill" data-set-theme="light" title="Light theme">☀️ Light</button>
+            <button type="button" class="theme-pill" data-set-theme="wine" title="Wine Red &amp; Vintage theme">🍷 Vintage</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-root" id="viewRoot">
+        <!-- Dynamic view rendered here -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Reusable Modal / Drawer Container -->
+  <div class="modal-overlay hidden" id="modalOverlay" role="dialog" aria-modal="true">
+    <div class="modal-panel" id="modalPanel">
+      <div class="modal-header">
+        <div id="modalHeaderContent"></div>
+        <button class="icon-btn" id="closeModalBtn" aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Data & App Scripts -->
+  <script src="data/jobs.js"></script>
+  <script src="data/prep.js"></script>
+  <script src="data/companies.js"></script>
+  <script src="data/dsaSheet.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/views/dashboard.js"></script>
+  <script src="js/views/jobs.js"></script>
+  <script src="js/views/prep.js"></script>
+  <script src="js/views/companies.js"></script>
+  <script src="js/views/dsa.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
